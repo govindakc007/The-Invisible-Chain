@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page & Paper | Online Bookstore</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green: #183b32;
+  --cream: #f8f5ed;
+  --gold: #c99d56;
+  --white: #ffffff;
+  --text: #26352f;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--gold); }
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:hover { color: var(--gold); }
+
+.cart {
+  background: var(--gold);
+  color: #172e26;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 440px;
+  padding: 75px 9%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(18,48,39,.96), rgba(18,48,39,.65)),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1800")
+    center/cover;
+  color: white;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 65px);
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.shop-btn {
+  display: inline-block;
+  padding: 14px 28px;
+  background: var(--gold);
+  color: #172e26;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  font-family: Arial, sans-serif;
+  color: #777;
+}
+
+.search-area {
+  display: flex;
+  justify-content: center;
+  margin: 25px auto;
+  max-width: 550px;
+}
+
+.search-area input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px 0 0 5px;
+  font-size: 15px;
+  outline-color: var(--gold);
+}
+
+.search-area button {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 0 22px;
+  cursor: pointer;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.category {
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.category.active,
+.category:hover {
+  background: var(--green);
+  color: white;
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 28px;
+}
+
+.book-card {
+  background: white;
+  padding: 17px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.book-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(0,0,0,.12);
+}
+
+.cover {
+  height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(145deg, #254f42, #102b24);
+  border: 7px solid rgba(255,255,255,.12);
+  outline: 1px solid #ddd;
+  outline-offset: -1px;
+  margin-bottom: 18px;
+}
+
+.cover h3 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.cover small {
+  margin-top: 20px;
+  color: #e6c78f;
+  letter-spacing: 2px;
+}
+
+.book-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.author {
+  color: #888;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.price {
+  color: #a87b35;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  background: var(--green);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.add-btn:hover { background: #285e4d; }
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  grid-column: 1/-1;
+}
+
+.about {
+  background: #eae5d8;
+  text-align: center;
+}
+
+.about p {
+  max-width: 720px;
+  margin: auto;
+  line-height: 1.9;
+  font-family: Arial, sans-serif;
+}
+
+.newsletter {
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.newsletter h2 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.newsletter p {
+  margin-bottom: 25px;
+  font-family: Arial, sans-serif;
+}
+
+.newsletter input {
+  padding: 14px;
+  width: min(300px, 65%);
+  border: none;
+  border-radius: 4px;
+}
+
+.newsletter button {
+  padding: 14px 20px;
+  border: none;
+  background: var(--gold);
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+footer {
+  background: #102720;
+  color: #ddd;
+  padding: 30px 7%;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  line-height: 2;
+}
+
+footer span { color: var(--gold); }
+
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; flex-wrap: wrap; gap: 15px; }
+  .hero { padding: 65px 7%; }
+  .section { padding: 45px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PAGE <span>&</span> PAPER</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#books">Books</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <button class="cart" onclick="showCart()">
+    🛒 Cart (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Discover Your Next <span>Great Read.</span></h1>
+    <p>
+      Welcome to Page & Paper. Explore inspiring stories,
+      knowledge, business ideas and books that change the way
+      you see the world.
+    </p>
+    <a href="#books" class="shop-btn">Explore Books →</a>
+  </div>
+</section>
+
+<section class="section" id="books">
+  <div class="section-title">
+    <h2>Our Book Collection</h2>
+    <p>Find knowledge, inspiration and your next adventure.</p>
+  </div>
+
+  <div class="search-area">
+    <input id="search" type="text"
+      placeholder="Search by book title or author..."
+      oninput="renderBooks()">
+    <button onclick="renderBooks()">Search</button>
+  </div>
+
+  <div class="categories">
+    <button class="category active" onclick="filterBooks('All',this)">All Books</button>
+    <button class="category" onclick="filterBooks('Business',this)">Business</button>
+    <button class="category" onclick="filterBooks('Economics',this)">Economics</button>
+    <button class="category" onclick="filterBooks('Fiction',this)">Fiction</button>
+    <button class="category" onclick="filterBooks('Technology',this)">Technology</button>
+    <button class="category" onclick="filterBooks('Education',this)">Education</button>
+  </div>
+
+  <div class="books" id="book-list"></div>
+</section>
+
+<section class="section about" id="about">
+  <div class="section-title">
+    <h2>About Our Bookstore</h2>
+  </div>
+  <p>
+    Page & Paper is a place for curious minds and passionate readers.
+    Our mission is to make books and knowledge accessible to everyone.
+    From business and economics to fiction and technology,
+    discover something new with every page.
+  </p>
+</section>
+
+<section class="section newsletter">
+  <h2>Join Our Reading Community</h2>
+  <p>Get updates about new books and special collections.</p>
+  <form onsubmit="subscribe(event)">
+    <input type="email" id="email" placeholder="Your email address" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<footer id="contact">
+  <h2>PAGE <span>&</span> PAPER</h2>
+  <p>Your next chapter starts here.</p>
+  <p>Contact: your-email@example.com</p>
+  <p>© 2026 Page & Paper. All Rights Reserved.</p>
+</footer>
+
+<script>
+const books = [
+  {title:"Rich Dad Poor Dad", author:"Robert Kiyosaki", category:"Business", price:15, color:"#254b43"},
+  {title:"The Psychology of Money", author:"Morgan Housel", category:"Business", price:18, color:"#79513c"},
+  {title:"Atomic Habits", author:"James Clear", category:"Education", price:16, color:"#344d72"},
+  {title:"The Alchemist", author:"Paulo Coelho", category:"Fiction", price:14, color:"#9b6c35"},
+  {title:"Think and Grow Rich", author:"Napoleon Hill", category:"Business", price:17, color:"#493b61"},
+  {title:"Principles of Economics", author:"N. Gregory Mankiw", category:"Economics", price:25, color:"#315a70"},
+  {title:"Clean Code", author:"Robert C. Martin", category:"Technology", price:22, color:"#384c51"},
+  {title:"The Great Gatsby", author:"F. Scott Fitzgerald", category:"Fiction", price:12, color:"#815047"}
+];
+
+let selectedCategory = "All";
+let cart = [];
+
+function renderBooks() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const filtered = books.filter(book =>
+    (selectedCategory === "All" || book.category === selectedCategory) &&
+    (book.title.toLowerCase().includes(query) ||
+     book.author.toLowerCase().includes(query))
+  );
+
+  const list = document.getElementById("book-list");
+
+  if (!filtered.length) {
+    list.innerHTML = '<p class="empty">No books found. Try another search.</p>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(book => {
+    const index = books.indexOf(book);
+    return `
+      <article class="book-card">
+        <div class="cover" style="background:linear-gradient(145deg,${book.color},#182d29)">
+          <h3>${book.title}</h3>
+          <small>${book.category.toUpperCase()}</small>
+        </div>
+        <h3>${book.title}</h3>
+        <p class="author">By ${book.author}</p>
+        <p class="price">$${book.price.toFixed(2)}</p>
+        <button class="add-btn" onclick="addToCart(${index})">
+          Add to Cart +
+        </button>
+      </article>
+    `;
+  }).join("");
+}
+
+function filterBooks(category, button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".category").forEach(btn =>
+    btn.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  renderBooks();
+}
+
+function addToCart(index) {
+  cart.push(books[index]);
+  document.getElementById("cart-count").textContent = cart.length;
+  alert(books[index].title + " added to your cart!");
+}
+
+function showCart() {
+  if (!cart.length) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const total = cart.reduce((sum, book) => sum + book.price, 0);
+  const items = cart.map(book => book.title + " - $" + book.price).join("\n");
+
+  alert("YOUR SHOPPING CART\n\n" + items +
+        "\n\nTotal: $" + total.toFixed(2) +
+        "\n\nThis is a demo cart. Connect checkout to accept payments.");
+}
+
+function subscribe(event) {
+  event.preventDefault();
+  alert("Thank you for joining our reading community!");
+  document.getElementById("email").value = "";
+}
+
+renderBooks();
+</script>
+
+</body>
+</html>
